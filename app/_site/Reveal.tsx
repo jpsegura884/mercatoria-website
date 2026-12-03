@@ -20,10 +20,10 @@ export default function Reveal() {
       if (reduce) return;
       for (const el of shrinkers) {
         const r = el.getBoundingClientRect();
-        // 0 while the block's top is still on screen, 1 once it has scrolled
-        // up by 75% of its own height (or 75% of the screen for tall blocks)
-        const span = Math.min(r.height, window.innerHeight) * 0.75;
-        const p = Math.min(1, Math.max(0, -r.top / span));
+        // Starts only once the block's top has left the screen and its bottom is
+        // in the top 60% of the screen, so tall sections stay readable to the end.
+        const span = Math.min(r.height, window.innerHeight * 0.6);
+        const p = r.top >= 0 ? 0 : Math.min(1, Math.max(0, (span - r.bottom) / span + 0.0));
         if (p === 0) {
           el.style.transform = "";
           el.style.opacity = "";

@@ -64,7 +64,6 @@ export default function Site({ lang }: { lang: Lang }) {
 
         <section className="hero" id="top">
           <div className="hero-copy shell" data-shrink>
-            <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1>{t.hero.h1}</h1>
             <p className="hero-intro">
               {t.hero.intro}
@@ -235,14 +234,34 @@ export default function Site({ lang }: { lang: Lang }) {
               <p className="kicker">{t.process.kicker}</p>
               <h2>{t.process.h2}</h2>
             </div>
-            <ol className="steps">
-              {t.process.steps.map((s, i) => (
-                <li key={s.title} data-reveal>
+            <ol className="zigzag">
+              {t.process.steps.map((st, i) => (
+                <li key={st.title} className={`zz-step zz-${i + 1}`} data-reveal>
                   <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
+                  <h3>{st.title}</h3>
+                  <p>{st.text}</p>
                 </li>
               ))}
+              <li className="zz-arrow zz-a1" aria-hidden="true">
+                <svg className="curve" viewBox="0 0 220 130">
+                  <path d="M6 34 C 120 34, 176 52, 176 118" />
+                  <path d="M162 102 L176 120 L190 102" />
+                </svg>
+                <svg className="down" viewBox="0 0 40 60">
+                  <path d="M20 4 V52" />
+                  <path d="M8 40 L20 54 L32 40" />
+                </svg>
+              </li>
+              <li className="zz-arrow zz-a2" aria-hidden="true">
+                <svg className="curve" viewBox="0 0 220 130">
+                  <path d="M214 34 C 100 34, 44 52, 44 118" />
+                  <path d="M30 102 L44 120 L58 102" />
+                </svg>
+                <svg className="down" viewBox="0 0 40 60">
+                  <path d="M20 4 V52" />
+                  <path d="M8 40 L20 54 L32 40" />
+                </svg>
+              </li>
             </ol>
           </div>
         </section>
@@ -265,7 +284,7 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         <section className="contact" id="contact">
-          <div className="shell contact-grid">
+          <div className="shell contact-stack">
             <div className="contact-copy" data-reveal>
               <p className="kicker">{t.contact.kicker}</p>
               <h2>{t.contact.h2}</h2>
@@ -282,7 +301,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
               </div>
             </div>
-            <div data-reveal>
+            <div className="stepper-wrap" data-reveal>
               <ContactForm lang={lang} />
             </div>
           </div>
