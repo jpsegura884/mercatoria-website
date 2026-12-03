@@ -1,3 +1,4 @@
+import Carousel from "./Carousel";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
 import { CONTACT, PAGESPEED, concepts, copy, type Lang } from "./content";
@@ -11,6 +12,15 @@ function ChatIcon() {
   );
 }
 
+function ArrowDown() {
+  return (
+    <svg className="hero-arrow" viewBox="0 0 120 90" aria-hidden="true">
+      <path className="hero-arrow-line" d="M14 8c40 4 74 18 76 62" />
+      <path className="hero-arrow-head" d="M74 58l16 16 14-20" />
+    </svg>
+  );
+}
+
 function ConceptTag({ text }: { text: string }) {
   return <span className="concept-tag">{text}</span>;
 }
@@ -18,50 +28,55 @@ function ConceptTag({ text }: { text: string }) {
 export default function Site({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const homeHref = lang === "es" ? "/es" : "/";
-  const heroDesktop = concepts[0];
-  const heroPhone = concepts[2];
-  const proofPhone = concepts[1];
+  const heroDesktop = concepts.find((c) => c.id === "tres-machos")!;
+  const heroPhone = concepts.find((c) => c.id === "athletic-applications")!;
+  const proofPhone = concepts.find((c) => c.id === "sacred-cow")!;
 
   return (
     <>
       <Reveal />
-      <header className="site-header">
-        <a className="wordmark" href={homeHref} aria-label={t.nav.home}>
-          <img src="/mercatoria-logo.png" alt="Mercatoria" width={642} height={225} />
-        </a>
-        <nav className="desktop-nav" aria-label={lang === "es" ? "Navegación principal" : "Primary navigation"}>
-          <a href="#work">{t.nav.work}</a>
-          <a href="#included">{t.nav.included}</a>
-          <a href="#process">{t.nav.process}</a>
-          <a href="#faq">{t.nav.faq}</a>
-        </nav>
-        <div className="header-right">
-          <div className="lang-toggle" aria-label={lang === "es" ? "Idioma" : "Language"}>
-            <a href="/" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>
-              EN
-            </a>
-            <span aria-hidden="true">|</span>
-            <a href="/es" hrefLang="es" lang="es" aria-current={lang === "es" ? "page" : undefined}>
-              ES
+      <div className="top-band">
+        <header className="site-header">
+          <a className="wordmark" href={homeHref} aria-label={t.nav.home}>
+            <img src="/mercatoria-logo.png" alt="Mercatoria" width={642} height={225} />
+          </a>
+          <nav className="desktop-nav" aria-label={lang === "es" ? "Navegación principal" : "Primary navigation"}>
+            <a href="#work">{t.nav.work}</a>
+            <a href="#included">{t.nav.included}</a>
+            <a href="#process">{t.nav.process}</a>
+            <a href="#faq">{t.nav.faq}</a>
+          </nav>
+          <div className="header-right">
+            <div className="lang-toggle" aria-label={lang === "es" ? "Idioma" : "Language"}>
+              <a href="/" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>
+                EN
+              </a>
+              <span aria-hidden="true">|</span>
+              <a href="/es" hrefLang="es" lang="es" aria-current={lang === "es" ? "page" : undefined}>
+                ES
+              </a>
+            </div>
+            <a className="header-cta" href="#contact">
+              {t.nav.cta}
             </a>
           </div>
-          <a className="header-cta" href="#contact">
-            {t.nav.cta}
-          </a>
-        </div>
-      </header>
+        </header>
 
-      <main>
-        <section className="hero shell" id="top">
-          <div className="hero-copy">
+        <section className="hero" id="top">
+          <div className="hero-copy shell" data-shrink>
             <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1>{t.hero.h1}</h1>
-            <p className="hero-intro">{t.hero.intro}</p>
+            <p className="hero-intro">
+              {t.hero.intro}
+              <br />
+              <strong>{t.hero.question}</strong>
+            </p>
+            <ArrowDown />
             <div className="hero-actions">
-              <a className="button button-chili" href="#contact">
+              <a className="button button-neon" href="#contact">
                 {t.hero.primary}
               </a>
-              <a className="button button-outline" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
+              <a className="button button-ghost" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
                 <ChatIcon />
                 {t.hero.whatsapp}
               </a>
@@ -73,13 +88,14 @@ export default function Site({ lang }: { lang: Lang }) {
             </ul>
           </div>
 
-          <figure className="hero-shots">
+          <figure className="hero-shots shell" data-shrink>
             <div className="shot-desktop">
               <div className="browser-bar" aria-hidden="true">
                 <i />
                 <i />
                 <i />
                 <span>{new URL(heroDesktop.url).host}</span>
+                <span className="bar-tag">{t.label.concept}</span>
               </div>
               <div className="shot-frame">
                 <img
@@ -89,7 +105,6 @@ export default function Site({ lang }: { lang: Lang }) {
                   height={900}
                   fetchPriority="high"
                 />
-                <ConceptTag text={t.label.concept} />
               </div>
             </div>
             <div className="shot-phone">
@@ -99,9 +114,11 @@ export default function Site({ lang }: { lang: Lang }) {
             <figcaption>{t.hero.caption}</figcaption>
           </figure>
         </section>
+      </div>
 
+      <main>
         <section className="work" id="work">
-          <div className="shell">
+          <div className="shell" data-shrink>
             <div className="section-head work-head" data-reveal>
               <div>
                 <p className="kicker">{t.work.kicker}</p>
@@ -111,65 +128,45 @@ export default function Site({ lang }: { lang: Lang }) {
                 {t.work.note}
               </p>
             </div>
-            <div className="work-grid">
-              {concepts.map((c, i) => (
-                <article className={i === 0 ? "work-card is-wide" : "work-card"} key={c.id} data-reveal>
-                  <a className="work-media" href={c.url} target="_blank" rel="noopener noreferrer">
-                    <img
-                      className="work-desktop"
-                      src={`/work/${c.id}-desktop.webp`}
-                      alt={t.work.desktopAlt(c.name)}
-                      width={1440}
-                      height={900}
-                      loading="lazy"
-                    />
-                    <img
-                      className="work-phone"
-                      src={`/work/${c.id}-phone.webp`}
-                      alt={t.work.phoneAlt(c.name)}
-                      width={780}
-                      height={1328}
-                      loading="lazy"
-                    />
-                    <ConceptTag text={t.label.concept} />
-                  </a>
-                  <div className="work-meta">
-                    <div>
-                      <h3>{c.name}</h3>
-                      <p>
-                        {c.kind[lang]} · {c.place[lang]}
-                      </p>
-                    </div>
-                    <a className="text-link" href={c.url} target="_blank" rel="noopener noreferrer">
-                      {t.work.open} <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
+          </div>
+          <div data-shrink>
+            <Carousel
+              items={concepts}
+              lang={lang}
+              labels={{
+                concept: t.label.concept,
+                open: t.work.open,
+                desktopAlt: concepts.map((c) => t.work.desktopAlt(c.name)),
+                phoneAlt: concepts.map((c) => t.work.phoneAlt(c.name)),
+              }}
+            />
+            <p className="carousel-hint shell">
+              <span className="hint-mouse">{t.work.hint}</span>
+              <span className="hint-touch">{t.work.hintTouch}</span>
+            </p>
           </div>
         </section>
 
-        <section className="included shell" id="included">
-          <div className="section-head" data-reveal>
-            <p className="kicker">{t.included.kicker}</p>
-            <h2>{t.included.h2}</h2>
-          </div>
-          <ol className="numbered">
-            {t.included.items.map((item, i) => (
-              <li key={item.title} data-reveal>
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <div>
+        <section className="included" id="included">
+          <div className="shell" data-shrink>
+            <div className="section-head" data-reveal>
+              <p className="kicker">{t.included.kicker}</p>
+              <h2>{t.included.h2}</h2>
+            </div>
+            <ol className="boxes">
+              {t.included.items.map((item, i) => (
+                <li key={item.title} data-reveal>
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section className="proof" id="proof">
-          <div className="shell">
+          <div className="shell" data-shrink>
             <div className="section-head" data-reveal>
               <p className="kicker">{t.proof.kicker}</p>
               <h2>{t.proof.h2}</h2>
@@ -187,7 +184,7 @@ export default function Site({ lang }: { lang: Lang }) {
                     PageSpeed
                   </p>
                 )}
-                <p>{PAGESPEED.score !== null ? t.proof.speed.textScore(PAGESPEED.site) : t.proof.speed.textNoScore(PAGESPEED.site)}</p>
+                <p>{PAGESPEED.score !== null ? t.proof.speed.textScore : t.proof.speed.textNoScore}</p>
                 <a className="text-link" href={PAGESPEED.reportUrl} target="_blank" rel="noopener noreferrer">
                   {t.proof.speed.link} <span aria-hidden="true">↗</span>
                 </a>
@@ -233,9 +230,9 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         <section className="process" id="process">
-          <div className="shell">
+          <div className="shell" data-shrink>
             <div className="section-head" data-reveal>
-              <p className="kicker light">{t.process.kicker}</p>
+              <p className="kicker">{t.process.kicker}</p>
               <h2>{t.process.h2}</h2>
             </div>
             <ol className="steps">
@@ -250,30 +247,32 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="faq shell" id="faq">
-          <div className="section-head" data-reveal>
-            <p className="kicker">{t.faq.kicker}</p>
-            <h2>{t.faq.h2}</h2>
-          </div>
-          <div className="faq-list" data-reveal>
-            {t.faq.items.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+        <section className="faq" id="faq">
+          <div className="shell faq-grid" data-shrink>
+            <div className="section-head" data-reveal>
+              <p className="kicker">{t.faq.kicker}</p>
+              <h2>{t.faq.h2}</h2>
+            </div>
+            <div className="faq-list" data-reveal>
+              {t.faq.items.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="contact" id="contact">
           <div className="shell contact-grid">
             <div className="contact-copy" data-reveal>
-              <p className="kicker light">{t.contact.kicker}</p>
+              <p className="kicker">{t.contact.kicker}</p>
               <h2>{t.contact.h2}</h2>
               <p>{t.contact.text}</p>
               <div className="whatsapp-box">
                 <p>{t.contact.whatsappPrompt}</p>
-                <a className="button button-whatsapp" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a className="button button-neon" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
                   <ChatIcon />
                   {t.hero.whatsapp}
                 </a>
@@ -290,13 +289,15 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <footer className="site-footer shell">
-        <a className="wordmark footer-wordmark" href={homeHref}>
-          <img src="/mercatoria-logo.png" alt="Mercatoria" width={642} height={225} />
-        </a>
-        <p>{t.footer.tagline}</p>
-        <p className="footer-fine">{t.footer.fine}</p>
-        <p>© {new Date().getFullYear()} Mercatoria</p>
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <a className="wordmark footer-wordmark" href={homeHref}>
+            <img src="/mercatoria-logo.png" alt="Mercatoria" width={642} height={225} />
+          </a>
+          <p>{t.footer.tagline}</p>
+          <p>© {new Date().getFullYear()} Mercatoria</p>
+          <p className="footer-fine">{t.footer.fine}</p>
+        </div>
       </footer>
 
       <a className="mobile-cta" href="#contact">

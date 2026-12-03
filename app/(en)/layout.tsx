@@ -1,4 +1,4 @@
-import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/bricolage-grotesque/index.css";
 import "../globals.css";
 import { buildMetadata } from "../_site/meta";
 

@@ -65,7 +65,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         {t.message}
         <textarea name="message" rows={3} placeholder={t.messagePlaceholder} />
       </label>
-      <button className="button button-chili" type="submit">
+      <button className="button button-neon" type="submit">
         {t.submit}
       </button>
       <p className="form-status" role="status" aria-live="polite">

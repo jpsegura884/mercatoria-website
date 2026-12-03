@@ -9,10 +9,9 @@ export const CONTACT = {
 
 // Set to a number (e.g. 94) once measured on pagespeed.web.dev, and paste the report link.
 // Until then the Proof card links to a live test instead of showing a score.
-export const PAGESPEED: { score: number | null; reportUrl: string; site: string } = {
+export const PAGESPEED: { score: number | null; reportUrl: string } = {
   score: null,
-  reportUrl: "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftresmachos.vercel.app%2F&form_factor=mobile",
-  site: "Tres Machos",
+  reportUrl: "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.mercatoria.mx%2F&form_factor=mobile",
 };
 
 export type Concept = {
@@ -72,17 +71,19 @@ const en = {
   hero: {
     eyebrow: "Web design in English and Spanish",
     h1: "Websites for local businesses",
-    intro:
-      "We design and build websites for restaurants, contractors, bakeries and other small businesses. Before you pay anything, we build a free preview of your homepage so you can see it.",
+    intro: "We design and build websites for your business.",
+    question: "Want to see what your brand could look like?",
     primary: "Get your free preview",
     whatsapp: "Message us on WhatsApp",
     facts: ["Based in Mexico", "We work in English and Spanish", "Serving the US and Mexico"],
-    caption: "Shown: Tres Machos and Bean’s Bites, two concept sites we built. Neither business is a client.",
+    caption: "Shown: Tres Machos and Athletic Applications, two concept sites we built. Neither business is a client.",
   },
   label: { concept: "Concept", mockup: "Mock-up" },
   work: {
     kicker: "Concept work",
     h2: "Five sample sites, built around real local businesses",
+    hint: "Hover to stop. Move left or right to browse.",
+    hintTouch: "Swipe to browse.",
     note:
       "None of these businesses hired us, and we’re not affiliated with them. We built these sites on our own to show what a site from us looks like for different kinds of businesses.",
     open: "Open the concept site",
@@ -117,9 +118,8 @@ const en = {
     speed: {
       title: "Speed test",
       scoreLabel: "PageSpeed mobile score",
-      textNoScore: (site: string) =>
-        `Run Google’s PageSpeed test on our ${site} concept. The link opens Google’s own report, run live.`,
-      textScore: (site: string) => `Google PageSpeed, mobile, for our ${site} concept. The link opens the full report.`,
+      textNoScore: "Run Google’s PageSpeed test on this website, mercatoria.mx. The link opens Google’s own report, run live.",
+      textScore: "Google PageSpeed, mobile, for this website, mercatoria.mx. The link opens the full report.",
       link: "Open the PageSpeed report",
     },
     phone: {
@@ -210,17 +210,19 @@ const es: Copy = {
   hero: {
     eyebrow: "Diseño web en español e inglés",
     h1: "Páginas web para negocios locales",
-    intro:
-      "Diseñamos y hacemos páginas web para restaurantes, contratistas, pastelerías y todo tipo de negocio. Antes de que pagues algo, te armamos una vista previa gratis de tu página de inicio para que la veas.",
+    intro: "Diseñamos y hacemos la página web de tu negocio.",
+    question: "¿Quieres ver cómo se vería tu marca?",
     primary: "Pide tu vista previa gratis",
     whatsapp: "Escríbenos por WhatsApp",
     facts: ["Estamos en México", "Trabajamos en español e inglés", "Atendemos negocios en México y EE. UU."],
-    caption: "En la imagen: Tres Machos y Bean’s Bites, dos sitios de muestra que hicimos. Ninguno de los dos negocios es cliente nuestro.",
+    caption: "En la imagen: Tres Machos y Athletic Applications, dos sitios de muestra que hicimos. Ninguno de los dos negocios es cliente nuestro.",
   },
   label: { concept: "Muestra", mockup: "Maqueta" },
   work: {
     kicker: "Sitios de muestra",
     h2: "Cinco sitios de muestra, inspirados en negocios reales",
+    hint: "Pasa el cursor para detenerlos. Muévelo a la izquierda o a la derecha para recorrerlos.",
+    hintTouch: "Desliza para ver más.",
     note:
       "Ninguno de estos negocios nos contrató y no tenemos relación con ellos. Hicimos estos sitios por nuestra cuenta para enseñar cómo se ve una página nuestra para distintos tipos de negocio.",
     open: "Ver el sitio de muestra",
@@ -255,9 +257,8 @@ const es: Copy = {
     speed: {
       title: "Prueba de velocidad",
       scoreLabel: "Calificación PageSpeed en celular",
-      textNoScore: (site: string) =>
-        `Haz la prueba PageSpeed de Google en nuestro sitio de muestra de ${site}. El enlace abre el reporte de Google en vivo.`,
-      textScore: (site: string) => `Google PageSpeed, en celular, para nuestro sitio de muestra de ${site}. El enlace abre el reporte completo.`,
+      textNoScore: "Haz la prueba PageSpeed de Google en esta misma página, mercatoria.mx. El enlace abre el reporte de Google en vivo.",
+      textScore: "Google PageSpeed, en celular, para esta misma página, mercatoria.mx. El enlace abre el reporte completo.",
       link: "Abrir el reporte de PageSpeed",
     },
     phone: {

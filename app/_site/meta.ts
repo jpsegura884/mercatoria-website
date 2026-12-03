@@ -30,5 +30,5 @@ export function buildMetadata(lang: Lang): Metadata {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2a1f18",
+  themeColor: "#0a1a3f",
 };
