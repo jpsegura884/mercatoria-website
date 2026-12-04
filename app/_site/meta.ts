@@ -20,7 +20,7 @@ export function buildMetadata(lang: Lang): Metadata {
       siteName: "Mercatoria",
       type: "website",
       locale: lang === "es" ? "es_MX" : "en_US",
-      images: [{ url: "/work/tres-machos-desktop.webp", width: 1440, height: 900 }],
+      images: [{ url: "/og.jpg", width: 1200, height: 628, alt: "Mercatoria" }],
     },
     twitter: { card: "summary_large_image", title: t.title, description: t.description },
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
